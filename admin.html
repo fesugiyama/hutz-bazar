@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bazar Hutz · admin</title>
+<style>
+@font-face{font-family:Bricolage;src:url(fontes/bricolage-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Bricolage;src:url(fontes/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Geist;src:url(fontes/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#F6F4F9;--card:#fff;--linha:#E4DEEC;--ink:#1A1030;--dim:#4A4060;--low:#6E6384;--mag:#D6136F;--mag2:#B80F5F;
+  --azul:#00739E;--verde:#1B7F3B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.topo{max-width:1100px;margin:0 auto;padding:22px 18px 6px;display:flex;gap:14px;align-items:center}
+.topo img{width:58px;height:58px;flex:0 0 auto}
+h1{font:800 clamp(32px,8vw,52px)/1 Bricolage,sans-serif;letter-spacing:-.02em}
+h1 span{color:var(--mag)}
+.sub{color:var(--dim);margin-top:4px;font-size:16px}
+.regras{max-width:1100px;margin:14px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.regra{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:11px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.regra b{font:700 16px/1.2 Bricolage,sans-serif}
+.regra small{color:var(--dim);font-size:14.5px}
+.visita{max-width:1100px;margin:10px auto 0;padding:0 18px}
+.visita div{background:#EAF6FA;border:1px solid #BFE3EF;border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.visita p{color:var(--dim);font-size:16px;flex:1 1 260px}
+.visita p b{color:var(--ink)}
+.visita a{color:var(--azul);font-weight:700;text-underline-offset:3px;padding:8px 0}
+.filtros{position:sticky;top:0;z-index:5;background:rgba(246,244,249,.96);backdrop-filter:blur(8px);margin-top:18px;
+  border-bottom:1px solid var(--linha)}
+.filtros div{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filtros div::-webkit-scrollbar{display:none}
+.filtros button,.filtros a{flex:0 0 auto;font:600 16px Geist,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--linha);
+  border-radius:99px;padding:10px 16px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.filtros button span{color:var(--low);font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filtros button[aria-pressed=true] span{color:#cfc6df}
+.contagem{max-width:1100px;margin:18px auto 10px;padding:0 18px;color:var(--low);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.grade{max-width:1100px;margin:0 auto;padding:0 18px 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(26,16,48,.04),0 6px 20px rgba(26,16,48,.05)}
+.card[hidden]{display:none}
+.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:1;background:#EFEBF4;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.semfoto{flex:1;display:grid;place-items:center;color:var(--low)}
+.cont{position:absolute;top:12px;right:12px;background:rgba(26,16,48,.72);color:#fff;border-radius:99px;padding:4px 11px;font-size:13px}
+.selo{position:absolute;top:12px;left:12px;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.selo.res{background:#FFD60A;color:#1A1030}
+.selo.vend{background:#1A1030;color:#fff}
+.vendido .galeria{filter:grayscale(1);opacity:.55}
+.info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.linha{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+h2{font:700 21px/1.2 Bricolage,sans-serif}
+.cod{color:var(--low);font-size:14px;white-space:nowrap}
+.preco{font:800 30px/1 Bricolage,sans-serif;color:var(--mag);font-variant-numeric:tabular-nums}
+.preco small{font:500 15px Geist,sans-serif;color:var(--dim)}
+.parc{font-size:15.5px;color:var(--verde);font-weight:600}
+.vendido .preco{color:var(--low);text-decoration:line-through}
+.vendido .acoes,.vendido .parc,.vendido .tag.qtd{display:none}
+.reservado .btn.pri{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13.5px;padding:3px 10px;border-radius:99px;background:#F0ECF5;color:var(--dim)}
+.tag.nf{background:#E3F3F9;color:var(--azul);font-weight:600}
+.tag.qtd{background:#FCE7F1;color:var(--mag2);font-weight:600}
+.tag.cx{background:#FFF6CC;color:#6B5500;font-weight:600}
+.desc{color:var(--dim);font-size:16px}
+.acoes{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-weight:700;font-size:17px;min-height:52px}
+.btn.pri{background:var(--mag);color:#fff}
+.btn.pri:hover{background:var(--mag2)}
+.btn.sec{border:1.5px solid var(--linha);color:var(--ink);background:#fff}
+.btn:focus-visible,.filtros button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.vazio{grid-column:1/-1;text-align:center;padding:44px 20px;border:1.5px dashed var(--linha);border-radius:16px;color:var(--dim);
+  display:grid;gap:16px;justify-items:center;background:var(--card)}
+.vazio .btn{min-width:260px}
+.adulto-link{max-width:1100px;margin:0 auto 24px;padding:0 18px}
+.adulto-link a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--linha);
+  border-radius:12px;padding:16px;text-decoration:none;font-weight:600;min-height:56px}
+.adulto-link a span{color:var(--low);font-weight:500;font-size:15px}
+.voltar{max-width:1100px;margin:0 auto;padding:16px 18px 0}
+.voltar a{color:var(--azul);font-weight:700;text-underline-offset:3px;display:inline-block;padding:8px 0}
+.portao{position:fixed;inset:0;z-index:20;background:rgba(246,244,249,.98);display:grid;place-items:center;padding:24px}
+.portao div{max-width:420px;text-align:center;display:grid;gap:14px}
+.portao h2{font-size:26px}
+.portao p{color:var(--dim)}
+footer{text-align:center;color:var(--low);font-size:14px;padding:10px 18px 40px}
+@media(max-width:480px){.regras{grid-template-columns:1fr;gap:6px}}
+
+.adm{max-width:720px;margin:0 auto;padding:18px}
+.adm h1{font-size:30px;margin-bottom:6px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:10px;margin-top:10px}
+.item img,.item .sf{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#EFEBF4;flex:0 0 auto}
+.item .tx{flex:1;min-width:0}
+.item b{display:block;font-size:16px;line-height:1.25}
+.item small{color:var(--low)}
+.est{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.est button{font:600 14px Geist,sans-serif;border:1.5px solid var(--linha);background:#fff;border-radius:99px;padding:8px 12px;min-height:40px}
+.est button[aria-pressed=true][data-s=disponivel]{background:#1B7F3B;border-color:#1B7F3B;color:#fff}
+.est button[aria-pressed=true][data-s=reservado]{background:#FFD60A;border-color:#FFD60A}
+.est button[aria-pressed=true][data-s=vendido]{background:#1A1030;border-color:#1A1030;color:#fff}
+.aviso{position:sticky;top:0;background:#1A1030;color:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;display:none}
+.chave{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px;display:grid;gap:10px;margin-top:12px}
+.chave input{font:16px Geist,sans-serif;padding:12px;border:1.5px solid var(--linha);border-radius:10px;width:100%}
+</style></head>
+<body><div class="adm">
+<h1>Bazar · <span style="color:var(--mag)">admin</span></h1>
+<p class="sub">Toque no status. Aparece no site em ~1 minuto. <a href="./">ver o site</a></p>
+<div class="chave" id="chave" hidden>
+  <b>Cole a chave de acesso (só na 1ª vez neste celular)</b>
+  <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+  <button class="btn pri" id="salvar" type="button">Salvar chave</button>
+  <small>Quem não tem a chave pede pro Fernando. Ela só serve pra dar baixa no bazar.</small>
+</div>
+<div class="aviso" id="aviso"></div>
+<div id="lista"></div>
+</div>
+<script>
+const REPO="fesugiyama/hutz-bazar", ITENS=[{"id": "004", "nome": "Notebook gamer Lenovo IdeaPad Gaming 3", "preco": "R$ 2.300", "foto": "004-1.jpg", "status": "disponivel"}, {"id": "003", "nome": "Laminadora BOPP Aipai FM360", "preco": "R$ 850", "foto": "003-1.jpg", "status": "disponivel"}, {"id": "002", "nome": "Lote sex shop completo", "preco": "R$ 19.000", "foto": "", "status": "disponivel"}, {"id": "001", "nome": "Monitor Samsung 22\" Full HD", "preco": "R$ 250", "foto": "001-1.jpg", "status": "disponivel"}];
+const API='https://api.github.com/repos/'+REPO+'/contents/status.json';
+let tok=localStorage.getItem('bazarTok')||'';
+const m=location.hash.match(/t=([^&]+)/); if(m){tok=decodeURIComponent(m[1]);localStorage.setItem('bazarTok',tok);history.replaceState(null,'',location.pathname);}
+const $=s=>document.querySelector(s), aviso=t=>{const a=$('#aviso');a.textContent=t;a.style.display=t?'block':'none';};
+const H=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'});
+const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,'')))));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o,null,1))));
+let st={}, sha=null;
+async function ler(){
+  const r=await fetch(API+'?t='+Date.now(),{headers:H()});
+  if(r.status===401||r.status===403){tok='';localStorage.removeItem('bazarTok');$('#chave').hidden=false;aviso('Chave inválida ou vencida.');return false;}
+  if(r.ok){const j=await r.json();sha=j.sha;st=dec(j.content);} else {sha=null;st={};}
+  return true;
+}
+function desenhar(){
+  $('#lista').innerHTML=ITENS.map(p=>{const s=st[p.id]||p.status;
+    const bt=['disponivel','reservado','vendido'].map(k=>`<button type="button" data-id="${p.id}" data-s="${k}" aria-pressed="${s===k}">${{disponivel:'Disponível',reservado:'Reservado',vendido:'Vendido'}[k]}</button>`).join('');
+    return `<div class="item">${p.foto?`<img src="fotos/${p.foto}" alt="">`:'<div class="sf"></div>'}<div class="tx"><b>#${p.id} ${p.nome}</b><small>${p.preco}</small><div class="est">${bt}</div></div></div>`;}).join('');
+}
+async function mudar(id,s){
+  aviso('Salvando #'+id+'…');
+  for(let i=0;i<3;i++){
+    if(!await ler())return;
+    st[id]=s;
+    const r=await fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:'admin: #'+id+' '+s,content:enc(st),...(sha?{sha}:{})})});
+    if(r.ok){sha=(await r.json()).content.sha;desenhar();aviso('#'+id+' agora está '+s+'. No site em ~1 min.');setTimeout(()=>aviso(''),4000);return;}
+    if(r.status!==409)break;
+  }
+  aviso('Não deu pra salvar. Tenta de novo.');
+}
+$('#lista').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&tok)mudar(b.dataset.id,b.dataset.s);});
+$('#salvar').onclick=async()=>{tok=$('#tok').value.trim();localStorage.setItem('bazarTok',tok);if(await ler()){$('#chave').hidden=true;aviso('');desenhar();}};
+(async()=>{desenhar();if(!tok){$('#chave').hidden=false;return;}if(await ler())desenhar();})();
+</script>
+</body></html>

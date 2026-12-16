@@ -66,6 +66,8 @@ h2{font:700 21px/1.2 Bricolage,sans-serif}
 .preco small{font:500 15px Geist,sans-serif;color:var(--dim)}
 .parc{font-size:15.5px;color:var(--verde);font-weight:600}
 .vendido .preco{color:var(--low);text-decoration:line-through}
+.vendido .acoes,.vendido .parc,.vendido .tag.qtd{display:none}
+.reservado .btn.pri{display:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13.5px;padding:3px 10px;border-radius:99px;background:#F0ECF5;color:var(--dim)}
 .tag.nf{background:#E3F3F9;color:var(--azul);font-weight:600}
@@ -114,7 +116,7 @@ footer{text-align:center;color:var(--low);font-size:14px;padding:10px 18px 40px}
 <nav class="filtros" aria-label="Categorias"><div><button type="button" data-f="" aria-pressed="true">Tudo</button><button type="button" data-f="informatica">Informática <span>2</span></button><button type="button" data-f="equipamentos-graficos">Equipamentos gráficos <span>1</span></button></div></nav>
 <p class="contagem">3 disponíveis</p>
 <main class="grade">
-<article class="card disponivel" id="p004" data-cat="informatica">
+<article class="card disponivel" id="p004" data-id="004" data-cat="informatica">
   <div class="galeria"><img src="fotos/004-1.jpg" alt="Notebook gamer Lenovo IdeaPad Gaming 3, foto 1" loading="eager" width="900" height="900" decoding="async"></div>
   <div class="info">
     <div class="linha"><h2>Notebook gamer Lenovo IdeaPad Gaming 3</h2><span class="cod">#004</span></div>
@@ -124,7 +126,7 @@ footer{text-align:center;color:var(--low);font-size:14px;padding:10px 18px 40px}
     <div class="acoes"><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Quero%20comprar%20no%20bazar%3A%20%2A%23004%20Notebook%20gamer%20Lenovo%20IdeaPad%20Gaming%203%2A%20%28R%24%202.300%29.%20Retiro%20no%20local.">Comprar · Pix</a><a class="btn sec" href="https://wa.me/5511916576063?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20%2A%23004%20Notebook%20gamer%20Lenovo%20IdeaPad%20Gaming%203%2A%20do%20bazar.">Dúvida no WhatsApp</a></div>
   </div>
 </article>
-<article class="card disponivel" id="p003" data-cat="equipamentos-graficos">
+<article class="card disponivel" id="p003" data-id="003" data-cat="equipamentos-graficos">
   <div class="galeria"><img src="fotos/003-1.jpg" alt="Laminadora BOPP Aipai FM360, foto 1" loading="eager" width="900" height="900" decoding="async"></div>
   <div class="info">
     <div class="linha"><h2>Laminadora BOPP Aipai FM360</h2><span class="cod">#003</span></div>
@@ -134,7 +136,7 @@ footer{text-align:center;color:var(--low);font-size:14px;padding:10px 18px 40px}
     <div class="acoes"><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Quero%20comprar%20no%20bazar%3A%20%2A%23003%20Laminadora%20BOPP%20Aipai%20FM360%2A%20%28R%24%20850%29.%20Retiro%20no%20local.">Comprar · Pix</a><a class="btn sec" href="https://wa.me/5511916576063?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20%2A%23003%20Laminadora%20BOPP%20Aipai%20FM360%2A%20do%20bazar.">Dúvida no WhatsApp</a></div>
   </div>
 </article>
-<article class="card disponivel" id="p001" data-cat="informatica">
+<article class="card disponivel" id="p001" data-id="001" data-cat="informatica">
   <div class="galeria"><img src="fotos/001-1.jpg" alt="Monitor Samsung 22&quot; Full HD, foto 1" loading="eager" width="900" height="900" decoding="async"></div>
   <div class="info">
     <div class="linha"><h2>Monitor Samsung 22&quot; Full HD</h2><span class="cod">#001</span></div>
@@ -153,6 +155,21 @@ document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('clic
   history.replaceState(null,'',f?'#'+f:location.pathname);
 }));
 const h=location.hash.slice(1);const ini=h&&document.querySelector('.filtros [data-f="'+h+'"]');if(ini)ini.click();
+</script><script>
+// status.json é gravado pela página de admin (admin.html): vale mesmo antes de o build rodar de novo
+fetch('status.json?t='+Date.now()).then(r=>r.ok?r.json():{}).then(st=>{
+  const ordem={disponivel:0,reservado:1,vendido:2};
+  const cards=[...document.querySelectorAll('.card[data-id]')];
+  cards.forEach(c=>{const s=st[c.dataset.id];if(!s)return;
+    c.classList.remove('disponivel','reservado','vendido');c.classList.add(s);
+    c.querySelector('.selo')?.remove();
+    if(s!=='disponivel'){const b=document.createElement('span');b.className='selo '+(s==='vendido'?'vend':'res');
+      b.textContent=s==='vendido'?'Vendido':'Reservado';c.querySelector('.galeria').after(b);}});
+  const est=c=>[...c.classList].find(k=>k in ordem)||'disponivel';
+  cards.sort((a,b)=>ordem[est(a)]-ordem[est(b)]||b.dataset.id-a.dataset.id).forEach(c=>c.parentNode.appendChild(c));
+  const n=cards.filter(c=>est(c)==='disponivel').length, el=document.querySelector('.contagem');
+  if(el&&!el.dataset.fixo)el.textContent=n+(n===1?' disponível':' disponíveis');
+}).catch(()=>{});
 </script>
 <footer>Hutz · Bazar · WhatsApp (11) 91657-6063</footer>
 </body>
