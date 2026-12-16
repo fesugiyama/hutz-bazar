@@ -54,6 +54,18 @@ h2{font:700 20px/1.2 Bricolage,sans-serif}
 .preco{font:800 28px/1 Bricolage,sans-serif;color:var(--mag);font-variant-numeric:tabular-nums}
 .vendido .preco{color:var(--low);text-decoration:line-through}
 .desc{color:var(--dim);font-size:15px}
+.preco small{font:500 14px Geist,sans-serif;color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--bg4);color:var(--dim)}
+.tag.nf{background:rgba(0,224,255,.12);color:var(--cy)}
+.tag.qtd{background:rgba(255,46,147,.12);color:var(--mag)}
+.filtros{max-width:1100px;margin:0 auto 14px;padding:0 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:0 0 auto;font:600 15px Geist,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--bg4);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.filtros button span{color:var(--low);font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--mag);border-color:var(--mag)}
+.filtros button[aria-pressed=true] span{color:#fff}
+.card[hidden]{display:none}
 .acoes{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:6px}
 .btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-weight:600;font-size:16px;min-height:48px}
 .btn.pri{background:var(--mag);color:#fff}
@@ -73,15 +85,25 @@ footer{text-align:center;color:var(--low);font-size:13px;padding:10px 20px 40px}
 <section class="regras" aria-label="Como funciona">
   <div class="regra"><b>Retira no local</b><small>Não fazemos envio</small></div>
   <div class="regra"><b>Só Pix</b><small>Você paga e já é seu</small></div>
-  <div class="regra"><b>Peça única</b><small>Quem paga primeiro leva</small></div>
+  <div class="regra"><b>Estoque limitado</b><small>Quem paga primeiro leva</small></div>
 </section>
 <section class="visita"><div>
   <p><b>Quer ver antes de comprar?</b> Agende uma visita ou toque a campainha: se tiver alguém, a gente mostra.</p>
   <a href="https://wa.me/5511916576063?text=Oi%21%20Quero%20agendar%20uma%20visita%20pra%20ver%20os%20produtos%20do%20bazar.">Agendar visita no WhatsApp →</a>
 </div></section>
 <p class="contagem">abrindo agora</p>
+
 <main class="grade"><div class="vazio"><p>Os produtos estão entrando aqui nos próximos dias.</p><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Vi%20a%20faixa%20do%20bazar.%20O%20que%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADvel%3F">Perguntar o que tem</a></div>
 </main>
+<script>
+document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;
+  document.querySelectorAll('.filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.card').forEach(c=>c.hidden=!!f&&c.dataset.cat!==f);
+  history.replaceState(null,'',f?'#'+f:location.pathname);
+}));
+const h=location.hash.slice(1);const ini=h&&document.querySelector('.filtros [data-f="'+h+'"]');if(ini)ini.click();
+</script>
 <footer>Hutz · Bazar · WhatsApp (11) 91657-6063</footer>
 </body>
 </html>
