@@ -25,7 +25,7 @@ a{color:inherit}
 h1{font:800 clamp(34px,8vw,56px)/1 Bricolage,sans-serif;letter-spacing:-.02em}
 h1 span{color:var(--mag)}
 .sub{color:var(--dim);margin-top:4px}
-.regras{max-width:1100px;margin:16px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.regras{max-width:1100px;margin:16px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 @media(max-width:480px){.regras{grid-template-columns:1fr;gap:6px}.regra{padding:10px 14px;display:flex;gap:8px;align-items:baseline}.regra b{display:inline;font-size:16px}.regra small{font-size:14px}}
 .regra{background:var(--bg2);border:1px solid var(--bg4);border-radius:14px;padding:12px 14px}
 .regra b{display:block;font:700 17px/1.2 Bricolage,sans-serif}
@@ -58,6 +58,7 @@ h2{font:700 20px/1.2 Bricolage,sans-serif}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--bg4);color:var(--dim)}
 .tag.nf{background:rgba(0,224,255,.12);color:var(--cy)}
+.tag.cx{background:rgba(255,214,10,.12);color:#FFD60A}
 .tag.qtd{background:rgba(255,46,147,.12);color:var(--mag)}
 .filtros{max-width:1100px;margin:0 auto 14px;padding:0 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
@@ -85,15 +86,26 @@ footer{text-align:center;color:var(--low);font-size:13px;padding:10px 20px 40px}
 <section class="regras" aria-label="Como funciona">
   <div class="regra"><b>Retira no local</b><small>Não fazemos envio</small></div>
   <div class="regra"><b>Só Pix</b><small>Você paga e já é seu</small></div>
+  <div class="regra"><b>Tudo funcionando</b><small>Testado antes de sair</small></div>
   <div class="regra"><b>Estoque limitado</b><small>Quem paga primeiro leva</small></div>
 </section>
 <section class="visita"><div>
   <p><b>Quer ver antes de comprar?</b> Agende uma visita ou toque a campainha: se tiver alguém, a gente mostra.</p>
   <a href="https://wa.me/5511916576063?text=Oi%21%20Quero%20agendar%20uma%20visita%20pra%20ver%20os%20produtos%20do%20bazar.">Agendar visita no WhatsApp →</a>
 </div></section>
-<p class="contagem">abrindo agora</p>
+<p class="contagem">1 disponível</p>
 
-<main class="grade"><div class="vazio"><p>Os produtos estão entrando aqui nos próximos dias.</p><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Vi%20a%20faixa%20do%20bazar.%20O%20que%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADvel%3F">Perguntar o que tem</a></div>
+<main class="grade">
+<article class="card disponivel" id="p001" data-cat="informatica">
+  <div class="galeria"><img src="fotos/001-1.jpg" alt="Monitor Samsung 22&quot; Full HD, foto 1" loading="eager" width="900" height="900" decoding="async"></div>
+  <div class="info">
+    <div class="linha"><h2>Monitor Samsung 22&quot; Full HD</h2><span class="cod">#001</span></div>
+    <p class="preco">R$ 250</p>
+    <div class="tags"><span class="tag">Informática</span></div>
+    <p class="desc">Modelo F22T350FHL, 22 polegadas, Full HD. Entradas HDMI e VGA. Fabricado em fevereiro de 2024. Testado e funcionando.</p>
+    <div class="acoes"><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Quero%20comprar%20no%20bazar%3A%20%2A%23001%20Monitor%20Samsung%2022%22%20Full%20HD%2A%20%28R%24%20250%29.%20Pago%20no%20Pix%20e%20retiro%20no%20local.">Comprar · Pix</a><a class="btn sec" href="https://wa.me/5511916576063?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20%2A%23001%20Monitor%20Samsung%2022%22%20Full%20HD%2A%20do%20bazar.">Dúvida no WhatsApp</a></div>
+  </div>
+</article>
 </main>
 <script>
 document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('click',()=>{
