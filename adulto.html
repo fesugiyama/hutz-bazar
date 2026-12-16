@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bazar Hutz · lote +18</title>
+<meta name="description" content="Lote fechado, só para maiores de 18 anos.">
+<meta property="og:title" content="Bazar Hutz · lote +18">
+<meta property="og:description" content="Lote fechado, só para maiores de 18 anos.">
+<meta property="og:image" content="https://fesugiyama.github.io/hutz-bazar/logo.png">
+<meta name="theme-color" content="#F6F4F9">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="fontes/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fontes/bricolage-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Bricolage;src:url(fontes/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Geist;src:url(fontes/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#F6F4F9;--card:#fff;--linha:#E4DEEC;--ink:#1A1030;--dim:#4A4060;--low:#6E6384;--mag:#D6136F;--mag2:#B80F5F;
+  --azul:#00739E;--verde:#1B7F3B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.topo{max-width:1100px;margin:0 auto;padding:22px 18px 6px;display:flex;gap:14px;align-items:center}
+.topo img{width:58px;height:58px;flex:0 0 auto}
+h1{font:800 clamp(32px,8vw,52px)/1 Bricolage,sans-serif;letter-spacing:-.02em}
+h1 span{color:var(--mag)}
+.sub{color:var(--dim);margin-top:4px;font-size:16px}
+.regras{max-width:1100px;margin:14px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.regra{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:11px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.regra b{font:700 16px/1.2 Bricolage,sans-serif}
+.regra small{color:var(--dim);font-size:14.5px}
+.visita{max-width:1100px;margin:10px auto 0;padding:0 18px}
+.visita div{background:#EAF6FA;border:1px solid #BFE3EF;border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.visita p{color:var(--dim);font-size:16px;flex:1 1 260px}
+.visita p b{color:var(--ink)}
+.visita a{color:var(--azul);font-weight:700;text-underline-offset:3px;padding:8px 0}
+.filtros{position:sticky;top:0;z-index:5;background:rgba(246,244,249,.96);backdrop-filter:blur(8px);margin-top:18px;
+  border-bottom:1px solid var(--linha)}
+.filtros div{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filtros div::-webkit-scrollbar{display:none}
+.filtros button,.filtros a{flex:0 0 auto;font:600 16px Geist,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--linha);
+  border-radius:99px;padding:10px 16px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.filtros button span{color:var(--low);font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filtros button[aria-pressed=true] span{color:#cfc6df}
+.contagem{max-width:1100px;margin:18px auto 10px;padding:0 18px;color:var(--low);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.grade{max-width:1100px;margin:0 auto;padding:0 18px 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(26,16,48,.04),0 6px 20px rgba(26,16,48,.05)}
+.card[hidden]{display:none}
+.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:1;background:#EFEBF4;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.semfoto{flex:1;display:grid;place-items:center;color:var(--low)}
+.cont{position:absolute;top:12px;right:12px;background:rgba(26,16,48,.72);color:#fff;border-radius:99px;padding:4px 11px;font-size:13px}
+.selo{position:absolute;top:12px;left:12px;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.selo.res{background:#FFD60A;color:#1A1030}
+.selo.vend{background:#1A1030;color:#fff}
+.vendido .galeria{filter:grayscale(1);opacity:.55}
+.info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.linha{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+h2{font:700 21px/1.2 Bricolage,sans-serif}
+.cod{color:var(--low);font-size:14px;white-space:nowrap}
+.preco{font:800 30px/1 Bricolage,sans-serif;color:var(--mag);font-variant-numeric:tabular-nums}
+.preco small{font:500 15px Geist,sans-serif;color:var(--dim)}
+.parc{font-size:15.5px;color:var(--verde);font-weight:600}
+.vendido .preco{color:var(--low);text-decoration:line-through}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13.5px;padding:3px 10px;border-radius:99px;background:#F0ECF5;color:var(--dim)}
+.tag.nf{background:#E3F3F9;color:var(--azul);font-weight:600}
+.tag.qtd{background:#FCE7F1;color:var(--mag2);font-weight:600}
+.tag.cx{background:#FFF6CC;color:#6B5500;font-weight:600}
+.desc{color:var(--dim);font-size:16px}
+.acoes{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-weight:700;font-size:17px;min-height:52px}
+.btn.pri{background:var(--mag);color:#fff}
+.btn.pri:hover{background:var(--mag2)}
+.btn.sec{border:1.5px solid var(--linha);color:var(--ink);background:#fff}
+.btn:focus-visible,.filtros button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.vazio{grid-column:1/-1;text-align:center;padding:44px 20px;border:1.5px dashed var(--linha);border-radius:16px;color:var(--dim);
+  display:grid;gap:16px;justify-items:center;background:var(--card)}
+.vazio .btn{min-width:260px}
+.adulto-link{max-width:1100px;margin:0 auto 24px;padding:0 18px}
+.adulto-link a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--linha);
+  border-radius:12px;padding:16px;text-decoration:none;font-weight:600;min-height:56px}
+.adulto-link a span{color:var(--low);font-weight:500;font-size:15px}
+.voltar{max-width:1100px;margin:0 auto;padding:16px 18px 0}
+.voltar a{color:var(--azul);font-weight:700;text-underline-offset:3px;display:inline-block;padding:8px 0}
+.portao{position:fixed;inset:0;z-index:20;background:rgba(246,244,249,.98);display:grid;place-items:center;padding:24px}
+.portao div{max-width:420px;text-align:center;display:grid;gap:14px}
+.portao h2{font-size:26px}
+.portao p{color:var(--dim)}
+footer{text-align:center;color:var(--low);font-size:14px;padding:10px 18px 40px}
+@media(max-width:480px){.regras{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="portao" role="dialog" aria-modal="true" aria-labelledby="t18"><div>
+  <h2 id="t18">Só para maiores de 18 anos</h2>
+  <p>Esta seção tem produtos adultos (sex shop), vendidos num lote fechado.</p>
+  <button class="btn pri" type="button">Tenho 18 anos ou mais</button>
+  <a class="btn sec" href="./">Voltar pro bazar</a>
+</div></div>
+<p class="voltar"><a href="./">← Voltar pro bazar</a></p>
+<header class="topo"><div><h1>Lote <span>+18</span></h1>
+  <p class="sub">Lote fechado: vai tudo junto pra um comprador só. Retira no local.</p></div></header>
+<p class="contagem">lote fechado</p>
+<main class="grade">
+<article class="card disponivel" id="p002" data-cat="lote-fechado">
+  <div class="galeria"><div class="semfoto">fotos em breve</div></div>
+  <div class="info">
+    <div class="linha"><h2>Lote sex shop completo</h2><span class="cod">#002</span></div>
+    <p class="preco">R$ 19.000</p><p class="parc">ou 6x de R$ 3.166,67 no Pix parcelado</p>
+    <div class="tags"><span class="tag">Lote fechado</span></div>
+    <p class="desc">Todo o estoque de sex shop num lote só, pra um comprador. Lista dos itens e fotos em breve: pergunte no WhatsApp.</p>
+    <div class="acoes"><a class="btn pri" href="https://wa.me/5511916576063?text=Oi%21%20Quero%20comprar%20no%20bazar%3A%20%2A%23002%20Lote%20sex%20shop%20completo%2A%20%28R%24%2019.000%29.%20Quero%20pagar%20em%20at%C3%A9%206x%20no%20Pix%20parcelado.%20Retiro%20no%20local.">Comprar · Pix</a><a class="btn sec" href="https://wa.me/5511916576063?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20%2A%23002%20Lote%20sex%20shop%20completo%2A%20do%20bazar.">Dúvida no WhatsApp</a></div>
+  </div>
+</article>
+</main>
+<script>
+const portao=document.querySelector('.portao');
+if(localStorage.getItem('hutz18')==='ok')portao.remove();
+else{document.querySelector('main').inert=true;
+ portao.querySelector('button').onclick=()=>{localStorage.setItem('hutz18','ok');document.querySelector('main').inert=false;portao.remove()};}
+</script>
+<footer>Hutz · Bazar · WhatsApp (11) 91657-6063</footer>
+</body>
+</html>
