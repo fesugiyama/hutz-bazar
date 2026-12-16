@@ -143,7 +143,7 @@ async function mudar(id,s){
     if(!await ler())return;
     st[id]=s;
     const r=await fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:'admin: #'+id+' '+s,content:enc(st),...(sha?{sha}:{})})});
-    if(r.ok){sha=(await r.json()).content.sha;desenhar();aviso('#'+id+' agora está '+s+'. No site em ~1 min.');setTimeout(()=>aviso(''),4000);return;}
+    if(r.ok){sha=(await r.json()).content.sha;desenhar();aviso('#'+id+' agora está '+{disponivel:'disponível',reservado:'reservado',vendido:'vendido'}[s]+'. No site em ~1 min.');setTimeout(()=>aviso(''),4000);return;}
     if(r.status!==409)break;
   }
   aviso('Não deu pra salvar. Tenta de novo.');
